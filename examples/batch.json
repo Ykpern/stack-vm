@@ -1,0 +1,42 @@
+[
+  {
+    "id": "baseline",
+    "scenario": {
+      "max_steps": 20,
+      "programs": [
+        {
+          "id": "add",
+          "source": "PUSH 2\nPUSH 3\nADD\nHALT"
+        },
+        {
+          "id": "loop",
+          "source": "loop:\nJMP loop"
+        },
+        {
+          "id": "invalid",
+          "source": "PUSH 1\nPUSH 0\nDIV"
+        }
+      ]
+    }
+  },
+  {
+    "id": "repeat",
+    "scenario": {
+      "max_steps": 20,
+      "programs": [
+        {
+          "id": "add",
+          "source": "PUSH 2\nPUSH 3\nADD\nHALT"
+        },
+        {
+          "id": "loop",
+          "source": "loop:\nJMP loop"
+        },
+        {
+          "id": "invalid",
+          "source": "PUSH 1\nPUSH 0\nDIV"
+        }
+      ]
+    }
+  }
+]
