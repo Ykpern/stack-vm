@@ -8,20 +8,29 @@ A virtual machine can be understood through the relationship between instruction
 
 The interpreter parses labels and stack instructions and executes within a maximum step budget. The independent static analyzer builds jump and fall-through edges, estimates stack effects, flags possible underflow and recognizes a repeated program counter in the inspected execution path.
 
+### Static instruction flow and stack effects
+
+The static analyzer follows a limited program path, detects repeated instruction positions, calculates stack requirements and marks underflow risk.
+
 ```mermaid
 flowchart TD
-    A["Programs and step budget"]
-    B["Interpret stack instructions"]
-    C["Inspect control flow and stack effects"]
-    D["Execution and static report"]
-    A --> B
-    A --> C
-    B --> D
-    C --> D
-    D --> E["CLI or local HTTP response"]
+    A["Instruction source with labels"] --> B["Parse labels and instruction list"]
+    B --> C["Build jump and fall-through edges"]
+    C --> D{"Program counter inside instruction list?"}
+    D -->|No| K["Return reachable count, loop and peak stack"]
+    D -->|Yes| E{"Instruction visited before?"}
+    E -->|Yes| F["Flag loop"]
+    F --> K
+    E -->|No| G["Determine required operands"]
+    G --> H{"Stack height meets requirement?"}
+    H -->|No| I["Flag underflow"]
+    I --> K
+    H -->|Yes| J["Apply stack effect and update peak"]
+    J --> L{"Outgoing edge exists?"}
+    L -->|Yes| M["Move to jump target or next instruction"]
+    M --> D
+    L -->|No| K
 ```
-
-The two branches use the same input. `static_bytecode_analysis.py` contributes its own findings to the report assembled by `program_suite.py`, so the results can be inspected side by side.
 
 ## Getting started
 
